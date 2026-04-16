@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | Aion Store</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="brand-logo">AION<span>.</span></a>
+        </div>
+    </nav>
+    <div class="auth-container">
+        <h2 class="section-title">Create Neural Profile</h2>
+        <form id="register-form">
+            <div class="input-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" required placeholder="CyberPunk404">
+            </div>
+            <div class="input-group">
+                <label for="email">Hyper-Comm Email</label>
+                <input type="email" id="email" required placeholder="name@domain.nexus">
+            </div>
+            <div class="input-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" required placeholder="••••••••">
+            </div>
+            <button type="submit" class="primary-btn glow-effect" style="width: 100%; margin-top: 1rem;">Generate Profile</button>
+        </form>
+        <div class="auth-links">
+            <p>Already linked? <a href="login.html">Sign in here</a></p>
+        </div>
+    </div>
+    <script>
+        document.getElementById('register-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const un = document.getElementById('username').value;
+            localStorage.setItem('aion_user', JSON.stringify({ username: un }));
+            window.location.href = 'index.html';
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In | Aion Store</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="brand-logo">AION<span>.</span></a>
+        </div>
+    </nav>
+    <div class="auth-container">
+        <h2 class="section-title">Initialize Link</h2>
+        <form id="login-form">
+            <div class="input-group">
+                <label for="username">Neural ID / Username</label>
+                <input type="text" id="username" required placeholder="example_user">
+            </div>
+            <div class="input-group">
+                <label for="password">Access Code</label>
+                <input type="password" id="password" required placeholder="••••••••">
+            </div>
+            <button type="submit" class="primary-btn" style="width: 100%; margin-top: 1rem;">Link Account</button>
+        </form>
+        <div class="auth-links">
+            <p>Don't have an ID? <a href="register.html">Register Next-Gen Profile</a></p>
+        </div>
+    </div>
+    <script>
+        document.getElementById('login-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const un = document.getElementById('username').value;
+            localStorage.setItem('aion_user', JSON.stringify({ username: un }));
+            window.location.href = 'index.html';
+        });
+    </script>
+</body>
+</html>

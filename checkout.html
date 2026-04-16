@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Checkout | Aion Store</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="brand-logo">AION<span>.</span></a>
+        </div>
+    </nav>
+    
+    <div class="checkout-grid" id="checkout-view">
+        <div class="checkout-form cart-wrapper" style="margin:0;">
+            <h2 class="section-title">Secure Quantum Checkout</h2>
+            <form id="checkout-form">
+                <h3 style="margin-bottom: 1rem; color:var(--primary);">Droppoint Delivery</h3>
+                <div class="input-group">
+                    <label>Full Name</label>
+                    <input type="text" required placeholder="John Doe">
+                </div>
+                <div class="input-group">
+                    <label>Coordinates / Address</label>
+                    <input type="text" required placeholder="Sector 4, Neo-Tokyo">
+                </div>
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:1rem;">
+                    <div class="input-group"><label>City</label><input type="text" required></div>
+                    <div class="input-group"><label>Postal Node</label><input type="text" required></div>
+                </div>
+
+                <h3 style="margin: 2rem 0 1rem; color:var(--primary);">Credit Credential</h3>
+                <div class="input-group">
+                    <label>Card ID</label>
+                    <input type="text" maxlength="19" required placeholder="0000 0000 0000 0000">
+                </div>
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:1rem;">
+                    <div class="input-group"><label>Expiry</label><input type="text" placeholder="MM/YY" required></div>
+                    <div class="input-group"><label>CVC</label><input type="password" maxlength="3" required></div>
+                </div>
+
+                <button type="submit" class="primary-btn glow-effect" style="width:100%; margin-top:2rem;">Place Order Now</button>
+            </form>
+        </div>
+
+        <div class="cart-wrapper" style="margin:0; height: fit-content; padding: 2rem;">
+            <h3>Order Summary</h3>
+            <div id="checkout-items" style="margin-top: 1rem;"></div>
+            <div style="border-top: 1px solid var(--border-glass); margin-top:1rem; padding-top:1rem;">
+                <h3 style="display:flex; justify-content:space-between; color:var(--text-main);"><span>Total:</span> <span id="checkout-total" style="color:var(--secondary);">$0.00</span></h3>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success View -->
+    <div id="success-view" class="auth-container" style="display:none; text-align:center;">
+        <h2 style="color:var(--primary); font-size: 3rem; margin-bottom: 1rem;">Order Placed!</h2>
+        <p style="color:var(--text-muted); margin-bottom: 2rem;">Your quantum gear is being prepped for teleportation.</p>
+        <button class="primary-btn" onclick="window.location.href='index.html'">Return to Store</button>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+    <script>
+        const checkoutItems = document.getElementById('checkout-items');
+        const checkoutTotal = document.getElementById('checkout-total');
+        
+        let total = 0;
+        if(cart.length === 0) {
+            alert('Your cart is empty');
+            window.location.href = 'index.html';
+        } else {
+            cart.forEach(cartItem => {
+                const product = window.storeProducts.find(p => p.id === cartItem.id);
+                if(product) {
+                    total += product.price * cartItem.quantity;
+                    const div = document.createElement('div');
+                    div.style.display = 'flex';
+                    div.style.justifyContent = 'space-between';
+                    div.style.marginBottom = '0.5rem';
+                    div.innerHTML = `<span style="color:var(--text-muted);">${product.name} (x${cartItem.quantity})</span> <span>$${(product.price * cartItem.quantity).toFixed(2)}</span>`;
+                    checkoutItems.appendChild(div);
+                }
+            });
+            checkoutTotal.textContent = `$${total.toFixed(2)}`;
+        }
+
+        document.getElementById('checkout-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            // Clear cart
+            localStorage.setItem('aion_cart', '[]');
+            cart = [];
+            // Show success
+            document.getElementById('checkout-view').style.display = 'none';
+            document.getElementById('success-view').style.display = 'block';
+        });
+    </script>
+</body>
+</html>

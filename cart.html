@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart | Aion Store</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="brand-logo">AION<span>.</span></a>
+            <div class="nav-links">
+                <span id="nav-user-area"></span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="cart-wrapper">
+        <h2 class="section-title">Terminal Cart</h2>
+        <div id="cart-items-container">
+            <!-- Items injected by script -->
+        </div>
+        <div class="cart-summary" style="display:none;" id="cart-summary-block">
+            <h3>Total: \v <span id="cart-total" style="color:var(--text-main);">$0.00</span></h3>
+            <button class="primary-btn glow-effect" onclick="window.location.href='checkout.html'">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- Need data for product mappings -->
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+    <script>
+        const cartContainer = document.getElementById('cart-items-container');
+        const summaryBlock = document.getElementById('cart-summary-block');
+        const totalEl = document.getElementById('cart-total');
+
+        function renderCartPage() {
+            cartContainer.innerHTML = '';
+            if(cart.length === 0) {
+                cartContainer.innerHTML = '<p style="text-align:center; color:var(--text-muted);">Your logical cart is empty.</p>';
+                summaryBlock.style.display = 'none';
+                return;
+            }
+
+            let total = 0;
+            summaryBlock.style.display = 'block';
+
+            cart.forEach((cartItem, index) => {
+                const product = window.storeProducts.find(p => p.id === cartItem.id);
+                if(!product) return;
+                
+                total += product.price * cartItem.quantity;
+                
+                const div = document.createElement('div');
+                div.className = 'cart-item';
+                div.innerHTML = `
+                    <div style="display:flex; gap:1rem; align-items:center;">
+                        <img src="${product.image}" alt="${product.name}">
+                        <div class="cart-item-info">
+                            <h4>${product.name}</h4>
+                            <p>$${product.price.toFixed(2)}</p>
+                        </div>
+                    </div>
+                    <div class="cart-action-group">
+                        <button class="qty-btn" onclick="updateQty('${cartItem.id}', -1)">-</button>
+                        <span>${cartItem.quantity}</span>
+                        <button class="qty-btn" onclick="updateQty('${cartItem.id}', 1)">+</button>
+                        <span class="remove-btn" onclick="removeItem('${cartItem.id}')">Remove</span>
+                    </div>
+                `;
+                cartContainer.appendChild(div);
+            });
+            totalEl.textContent = `$${total.toFixed(2)}`;
+        }
+
+        window.updateQty = function(id, offset) {
+            const item = cart.find(i => i.id === id);
+            if(item) {
+                item.quantity += offset;
+                if(item.quantity <= 0) cart = cart.filter(i => i.id !== id);
+                saveCart();
+                renderCartPage();
+            }
+        };
+
+        window.removeItem = function(id) {
+            cart = cart.filter(i => i.id !== id);
+            saveCart();
+            renderCartPage();
+        };
+
+        renderCartPage();
+    </script>
+</body>
+</html>

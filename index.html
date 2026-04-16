@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aion Store | The Future of Shopping</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Persistent Nav -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="brand-logo">AION<span>.</span></a>
+            <div class="search-container">
+                <input type="text" id="search-input" placeholder="Search 1000+ items...">
+                <button class="search-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                </button>
+            </div>
+            <div class="nav-links">
+                <span id="nav-user-area">
+                    <!-- Loaded dynamically via JS -->
+                </span>
+                <a href="cart.html" class="cart-icon" id="cart-btn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                    <span id="cart-count">0</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="hero">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+        <div class="hero-content">
+            <h1>Browse <span class="gradient-text">1000+</span> Realities</h1>
+            <p>From deep-space drones to quantum VR headsets. Instantly added to your cart, persisted in your browser.</p>
+            <button class="primary-btn glow-effect" onclick="window.scrollTo(0, document.querySelector('.products-section').offsetTop)">Explore the Catalog</button>
+        </div>
+    </header>
+
+    <!-- Main -->
+    <main class="main-container">
+        <section class="products-section">
+            <div class="section-header">
+                <h2>The Catalog</h2>
+                <div class="header-line"></div>
+            </div>
+            <!-- Grid controlled by script.js -->
+            <div id="product-grid" class="product-grid"></div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 Aion Store. Built for the future.</p>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
